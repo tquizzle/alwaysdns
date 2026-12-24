@@ -2,7 +2,7 @@
 # are relative to that. Build from deploy/ with: docker compose build
 
 # ---- Stage 1: frontend (React) -------------------------------------------
-FROM node:22-alpine AS frontend
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS frontend
 WORKDIR /src/frontend
 # Manifests first so the npm layer is cached until dependencies change.
 COPY frontend/package.json frontend/package-lock.json ./
@@ -11,7 +11,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- Stage 2: backend (Rust) ---------------------------------------------
-FROM rust:1.97-alpine AS backend
+FROM rust:1.97-alpine@sha256:3c38f3f82c2f3d73da3b38e18d279393a04cb43ddded0e35088a8c3324d40900 AS backend
 RUN apk add --no-cache musl-dev gcc
 WORKDIR /src/backend
 
